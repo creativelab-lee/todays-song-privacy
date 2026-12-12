@@ -24,76 +24,95 @@
 <body>
 
 <h1>오늘의 노래 <span class="sub">개인정보 처리방침</span></h1>
-<p class="sub">최종 수정일: 2026-06-23</p>
+<p class="sub">최종 수정일: 2026-12-12</p>
 <div class="lang"><a href="#ko">한국어</a><a href="#en">English</a></div>
 
 <section id="ko">
-<p><strong>오늘의 노래</strong>(이하 "앱")는 회원가입·로그인이 없으며, 사용자를 식별하는 개인정보를 <strong>수집·저장하지 않습니다.</strong></p>
+<p><strong>오늘의 노래</strong>(이하 "앱")는 회원가입·로그인이 없으며, 이름·이메일·연락처 같은 개인정보를 받지 않습니다. 이 방침은 앱이 기기 안에 두는 정보와 밖으로 보내는 정보를 설명합니다.</p>
 
-<h2>1. 수집·저장하는 정보</h2>
-<p>개인정보(이름·이메일·연락처·계정 등)를 수집하지 않습니다. 선호 노래 스타일, 선택한 도시, 즐겨찾기, 추천 기록은 <strong>기기 내부(로컬)에만</strong> 저장되며 외부로 전송되지 않습니다. <strong>홈 화면 위젯</strong>은 이 로컬 데이터로 "오늘의 추천 곡"을 표시할 뿐 별도 정보를 수집하지 않습니다. 앱 삭제 시 함께 삭제됩니다.</p>
+<h2>1. 기기 안에만 두는 정보</h2>
+<p>선호 노래 스타일, 선택한 도시, 즐겨찾기, 추천·재생 기록, 저장한 라디오 방송, 알림 시각, 앨범 커버 이미지(다시 받지 않도록 저장)는 <strong>기기 안에만</strong> 저장하며 밖으로 보내지 않습니다. <strong>홈 화면 위젯</strong>은 이 기기 안 정보로 "오늘의 노래"를 보여 줄 뿐 별도 정보를 모으지 않습니다. 앱을 지우면 함께 지워집니다.</p>
 
 <h2>2. 위치 정보 (선택)</h2>
-<p>날씨 옵션에서 <strong>"현재 위치"를 선택한 경우에만</strong> 기기 위치(위·경도)를 가져와, <strong>날씨 조회 목적으로만</strong> 공개 API(Open-Meteo, <code>api.open-meteo.com</code>)에 전송합니다. 위치를 저장하거나 신원과 연결하지 않으며, 도시 목록을 선택하면 위치 권한 없이 사용할 수 있습니다.</p>
+<p>날씨에서 <strong>"현재 위치"를 고른 경우에만</strong> 기기 위치(위도·경도)를 가져와 <strong>날씨 조회 목적으로만</strong> Open-Meteo(<code>api.open-meteo.com</code>)에 보냅니다. 앱은 위치를 저장하거나 신원과 연결하지 않으며, 도시 목록에서 고르면 위치 권한 없이 쓸 수 있습니다.</p>
 
-<h2>3. 네트워크 사용 (외부 서비스)</h2>
-<p>아래 목적에 한해 외부 서비스에 접속하며, 어떤 경우에도 이름·계정·광고 식별자 등 <strong>개인 식별 정보는 전송하지 않습니다.</strong></p>
+<h2>3. 외부 서비스 접속</h2>
+<p>아래 목적에 한해 외부 서비스에 접속하며, 이름·계정 같은 개인 식별 정보는 보내지 않습니다.</p>
 <ul>
-  <li><strong>날씨</strong> — Open-Meteo(<code>api.open-meteo.com</code>)에 좌표만 요청.</li>
-  <li><strong>곡 정보·미리듣기</strong> — Apple 공개 iTunes Search API(<code>itunes.apple.com</code>)에 <strong>검색어(장르·분위기 키워드 또는 곡 제목·아티스트)</strong>만 전송해 곡 정보를 받고, 30초 미리듣기는 Apple이 제공하는 주소에서 직접 스트리밍됩니다.</li>
-  <li><strong>곡 듣기 링크</strong> — 추천곡을 <strong>유튜브 검색</strong> 또는 <strong>Apple Music</strong> 페이지로 여는 링크를 제공합니다(이동 후에는 해당 서비스의 방침 적용).</li>
+  <li><strong>날씨</strong> — Open-Meteo에 좌표(또는 도시 위경도)만 요청합니다.</li>
+  <li><strong>곡 정보·미리듣기·차트·커버</strong> — Apple의 공개 곡 정보 서비스(<code>itunes.apple.com</code>, Apple 차트 RSS)와 이미지 서버에 <strong>장르·분위기 키워드, 곡 제목·가수명</strong>만 보냅니다. 30초 미리듣기는 Apple이 제공하는 주소에서 바로 재생됩니다.</li>
+  <li><strong>라디오</strong> — Radio Browser 공개 목록(<code>api.radio-browser.info</code>)에 장르·국가 같은 검색 조건을 보내고, 재생할 때는 각 방송국 서버에 직접 접속합니다.</li>
+  <li><strong>곡 듣기</strong> — 추천곡을 <strong>YouTube</strong>(앱 안 웹 화면) 또는 <strong>Apple Music</strong>으로 엽니다. 이때는 해당 서비스의 방침이 적용됩니다.</li>
 </ul>
-<p>앱 자체에는 광고·분석(트래킹) SDK가 없습니다.</p>
+<p>이 서비스들은 각자의 방침에 따라 접속 IP 같은 일반 접속 정보를 처리할 수 있습니다.</p>
 
-<h2>4. 기기 권한</h2>
+<h2>4. 광고</h2>
+<p>앱을 열 때 <strong>하루 한 번</strong> Google AdMob 광고를 보여 줍니다(음악 재생 중에는 보여 주지 않습니다). <strong>비개인화 광고만</strong> 요청하며, 광고 추적 허용(ATT)을 묻지 않고 광고 식별자로 사용자를 추적하지 않습니다. Google은 광고 전달과 부정 클릭 방지를 위해 기기·접속 정보를 처리할 수 있습니다(<a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>). 광고 내용은 전체 이용가(G)로 제한합니다. '광고 없애기'를 구매하면 광고가 나오지 않습니다.</p>
+
+<h2>5. 결제</h2>
+<p>'광고 없애기'는 Apple App Store·Google Play 결제로 처리합니다. 결제 정보(카드 등)는 각 스토어가 처리하며 앱과 회사는 받지 않습니다. 구매 여부는 기기에서 스토어를 통해 확인합니다.</p>
+
+<h2>6. 알림 · 기기 권한</h2>
+<p>매일 알림은 사용자가 켤 때만 기기 안에서 예약하며, 서버에서 보내지 않습니다.</p>
 <table>
   <tr><th>권한</th><th>목적</th><th>필수</th></tr>
   <tr><td>위치</td><td>"현재 위치" 날씨 조회</td><td>선택</td></tr>
-  <tr><td>인터넷</td><td>날씨·곡 정보·미리듣기·링크 열기</td><td>필요</td></tr>
+  <tr><td>알림</td><td>매일 오늘의 노래 알림</td><td>선택</td></tr>
+  <tr><td>인터넷</td><td>날씨·곡 정보·재생·라디오·광고·구매 확인</td><td>필요</td></tr>
 </table>
-<p>연락처·카메라·마이크·저장소 등 민감 권한은 요구하지 않습니다.</p>
+<p>연락처·카메라·마이크·사진 같은 권한은 요구하지 않습니다.</p>
 
-<h2>5. 제3자 제공 · 아동</h2>
-<p>앱이 수집·저장하는 개인정보가 없으므로 제3자에게 제공하는 개인정보도 없습니다. 위 외부 서비스(Open-Meteo·Apple·YouTube)는 각 정책에 따라 접속 IP 등 일반 접속 정보를 처리할 수 있으나, 앱은 사용자를 식별하는 정보를 함께 보내지 않습니다. 만 14세 미만을 포함한 모든 사용자로부터 개인정보를 수집하지 않습니다.</p>
+<h2>7. 제3자 제공 · 아동</h2>
+<p>앱은 개인정보를 받지 않으므로 제3자에게 제공하는 개인정보도 없습니다. 만 14세 미만을 포함한 모든 사용자에게 개인정보를 받지 않으며, 광고는 비개인화·전체 이용가만 요청합니다.</p>
 
-<h2>6. 문의</h2>
-<p>개인정보 관련 문의: <strong>creativelab.choi@gmail.com</strong></p>
+<h2>8. 방침 변경 · 문의</h2>
+<p>기능이 바뀌면 이 방침을 고치고 최종 수정일을 바꿉니다. 개인정보 관련 문의: <strong>creativelab.choi@gmail.com</strong></p>
 </section>
 
 <hr style="margin:48px 0; border:none; border-top:1px solid #ccc8;">
 
 <section id="en">
 <h1>Todays Song <span class="sub">Privacy Policy</span></h1>
-<p class="sub">Last updated: 2026-06-23</p>
-<p><strong>Todays Song</strong> ("the App") has no sign-up or login and <strong>does not collect or store any personally identifiable information.</strong></p>
+<p class="sub">Last updated: 2026-12-12</p>
+<p><strong>Todays Song</strong> ("the App") has no sign-up or login and does not ask for personal information such as your name, email or phone number. This policy explains what the App keeps on your device and what it sends out.</p>
 
-<h2>1. Information Stored</h2>
-<p>No personal information is collected. Your preferred styles, selected city, favorites, and recommendation history are stored <strong>only locally on your device</strong> and never transmitted. The <strong>home-screen widget</strong> only displays "today's pick" computed from this local data and collects nothing additional. They are removed when you delete the App.</p>
+<h2>1. Stored only on your device</h2>
+<p>Your preferred styles, selected city, favorites, recommendation and play history, saved radio stations, reminder time and cached album art are stored <strong>only on your device</strong> and never sent out. The <strong>home-screen widget</strong> only shows "today's song" from this on-device data and collects nothing else. Everything is removed when you delete the App.</p>
 
-<h2>2. Location (Optional)</h2>
-<p>Only when you choose <strong>"Current location"</strong> for weather, the App reads your device location (latitude/longitude) and sends it <strong>solely to fetch weather</strong> from a public API (Open-Meteo). Location is not stored or linked to your identity. Selecting a city from the list works without location permission.</p>
+<h2>2. Location (optional)</h2>
+<p>Only when you choose <strong>"Current location"</strong> for weather, the App reads your device location (latitude/longitude) and sends it <strong>only to fetch weather</strong> from Open-Meteo (<code>api.open-meteo.com</code>). Location is not stored or linked to your identity. Choosing a city from the list works without location permission.</p>
 
-<h2>3. Network Usage (Third-party services)</h2>
-<p>The App connects to external services only for the purposes below, and <strong>never sends personally identifiable information</strong> (name, account, advertising ID, etc.):</p>
+<h2>3. External services</h2>
+<p>The App connects to external services only for the purposes below and does not send identifying information such as your name or account.</p>
 <ul>
-  <li><strong>Weather</strong> — sends only coordinates to Open-Meteo (<code>api.open-meteo.com</code>).</li>
-  <li><strong>Song info &amp; preview</strong> — sends only <strong>search terms (genre/mood keywords or song title &amp; artist)</strong> to Apple's public iTunes Search API (<code>itunes.apple.com</code>) to fetch song data; the 30-second preview streams directly from an Apple-provided URL.</li>
-  <li><strong>Listen links</strong> — opens recommended songs via a <strong>YouTube search</strong> or an <strong>Apple Music</strong> page (those services' policies apply once you leave the App).</li>
+  <li><strong>Weather</strong> — only coordinates (or a city's coordinates) to Open-Meteo.</li>
+  <li><strong>Song info, previews, charts &amp; artwork</strong> — only <strong>genre/mood keywords, song titles and artist names</strong> to Apple's public music data service (<code>itunes.apple.com</code>, Apple chart RSS) and image servers. 30-second previews play directly from Apple-provided URLs.</li>
+  <li><strong>Radio</strong> — search filters such as genre or country to the public Radio Browser directory (<code>api.radio-browser.info</code>); streams play directly from each station's server.</li>
+  <li><strong>Listening</strong> — opens songs in <strong>YouTube</strong> (an in-app web view) or <strong>Apple Music</strong>; those services' policies apply.</li>
 </ul>
-<p>The App itself contains no advertising or tracking SDKs.</p>
+<p>These services may process general connection data such as your IP address under their own policies.</p>
 
-<h2>4. Permissions</h2>
+<h2>4. Ads</h2>
+<p>The App shows <strong>one</strong> Google AdMob ad <strong>per day</strong> when it opens (never while music is playing). It requests <strong>non-personalized ads only</strong>, does not ask for tracking permission (ATT) and does not track you with the advertising ID. Google may process device and connection data for ad delivery and fraud prevention (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>). Ad content is limited to rating G. Purchasing "Remove Ads" turns ads off.</p>
+
+<h2>5. Payments</h2>
+<p>"Remove Ads" is purchased through the Apple App Store or Google Play. Payment details such as cards are handled by the stores; neither the App nor we receive them. Purchases are confirmed on the device through the store.</p>
+
+<h2>6. Notifications · Permissions</h2>
+<p>The daily reminder is scheduled on your device only if you turn it on; it is not sent from a server.</p>
 <table>
   <tr><th>Permission</th><th>Purpose</th><th>Required</th></tr>
   <tr><td>Location</td><td>Weather for "Current location"</td><td>Optional</td></tr>
-  <tr><td>Internet</td><td>Weather · song info · preview · opening links</td><td>Required</td></tr>
+  <tr><td>Notifications</td><td>Daily song reminder</td><td>Optional</td></tr>
+  <tr><td>Internet</td><td>Weather · song info · playback · radio · ads · purchase check</td><td>Required</td></tr>
 </table>
+<p>The App does not ask for contacts, camera, microphone or photos.</p>
 
-<h2>5. Third Parties · Children</h2>
-<p>No personal information is collected, so none is shared. The external services above (Open-Meteo, Apple, YouTube) may process general access data such as IP under their own policies, but the App does not send any identifying information alongside. The App collects no personal information from any user, including children under 14.</p>
+<h2>7. Third parties · Children</h2>
+<p>The App receives no personal information, so none is shared. It collects no personal information from any user, including children under 14, and requests only non-personalized ads rated G.</p>
 
-<h2>6. Contact</h2>
-<p>Privacy inquiries: <strong>creativelab.choi@gmail.com</strong></p>
+<h2>8. Changes · Contact</h2>
+<p>When features change, we update this policy and its date. Privacy inquiries: <strong>creativelab.choi@gmail.com</strong></p>
 </section>
 
 <footer>© 2026 creativelab — 오늘의 노래 (Todays Song). Official privacy policy for app store submission.</footer>
