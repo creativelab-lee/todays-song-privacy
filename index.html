@@ -24,14 +24,14 @@
 <body>
 
 <h1>오늘의 노래 <span class="sub">개인정보 처리방침</span></h1>
-<p class="sub">최종 수정일: 2026-12-12</p>
+<p class="sub">최종 수정일: 2026-12-15</p>
 <div class="lang"><a href="#ko">한국어</a><a href="#en">English</a></div>
 
 <section id="ko">
 <p><strong>오늘의 노래</strong>(이하 "앱")는 회원가입·로그인이 없으며, 이름·이메일·연락처 같은 개인정보를 받지 않습니다. 이 방침은 앱이 기기 안에 두는 정보와 밖으로 보내는 정보를 설명합니다.</p>
 
 <h2>1. 기기 안에만 두는 정보</h2>
-<p>선호 노래 스타일, 선택한 도시, 즐겨찾기, 추천·재생 기록, 저장한 라디오 방송, 알림 시각, 앨범 커버 이미지(다시 받지 않도록 저장)는 <strong>기기 안에만</strong> 저장하며 밖으로 보내지 않습니다. <strong>홈 화면 위젯</strong>은 이 기기 안 정보로 "오늘의 노래"를 보여 줄 뿐 별도 정보를 모으지 않습니다. 앱을 지우면 함께 지워집니다.</p>
+<p>선호 노래 스타일, 선택한 도시, 즐겨찾기, 추천·재생 기록, 저장한 라디오 방송, 알림 시각, 앨범 커버 이미지(다시 받지 않도록 저장), AI 음악 구독자가 '앱에 저장'한 곡 파일(앱 안에서만 재생, 구독이 끝나면 잠기고 사용자가 지울 때만 지워짐), 곡 소장 다운로드용 <strong>익명 복구 코드</strong>(기기가 만든 무작위 값, 4항)는 <strong>기기 안에</strong> 저장하며 밖으로 보내지 않습니다. <strong>홈 화면 위젯</strong>은 이 기기 안 정보로 "오늘의 노래"를 보여 줄 뿐 별도 정보를 모으지 않습니다. 앱을 지우면 함께 지워집니다.</p>
 
 <h2>2. 위치 정보 (선택)</h2>
 <p>날씨에서 <strong>"현재 위치"를 고른 경우에만</strong> 기기 위치(위도·경도)를 가져와 <strong>날씨 조회 목적으로만</strong> Open-Meteo(<code>api.open-meteo.com</code>)에 보냅니다. 앱은 위치를 저장하거나 신원과 연결하지 않으며, 도시 목록에서 고르면 위치 권한 없이 쓸 수 있습니다.</p>
@@ -46,26 +46,43 @@
 </ul>
 <p>이 서비스들은 각자의 방침에 따라 접속 IP 같은 일반 접속 정보를 처리할 수 있습니다.</p>
 
-<h2>4. 광고</h2>
-<p><strong>iPhone·iPad 판</strong>은 앱을 열 때 <strong>하루 한 번</strong> Google AdMob 광고를 보여 줍니다(음악 재생 중에는 보여 주지 않습니다). Android 판에는 광고가 없습니다. <strong>비개인화 광고만</strong> 요청하며, 광고 추적 허용(ATT)을 묻지 않고 광고 식별자로 사용자를 추적하지 않습니다. Google은 광고 전달과 부정 클릭 방지를 위해 기기·접속 정보를 처리할 수 있습니다(<a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>). 광고 내용은 전체 이용가(G)로 제한합니다. '광고 없애기'를 구매하면 광고가 나오지 않습니다.</p>
+<h2>4. AI 음악 서버 (회사 운영)</h2>
+<p>AI 음악 재생과 곡 소장 다운로드를 위해 회사가 운영하는 서버(<code>creativelab-executor.tail79d115.ts.net</code>)에 접속합니다.</p>
+<table>
+  <tr><th>기능</th><th>앱이 보내는 것</th><th>서버가 저장하는 것</th></tr>
+  <tr><td>재생</td><td>곡 번호. 구독자는 구독을 확인하는 스토어 거래 증명</td><td>저장하지 않음(확인 결과만 최대 1시간 메모리에 임시 보관)</td></tr>
+  <tr><td>곡권 구매 반영</td><td>스토어 거래 증명, 상품 번호, 익명 복구 코드</td><td>복구 코드의 <strong>해시값</strong>(원문 아님), 거래 번호·상품·시각</td></tr>
+  <tr><td>곡 받기</td><td>곡 번호, 익명 복구 코드</td><td>복구 코드 해시값과 받은 곡 목록·시각</td></tr>
+  <tr><td>환불</td><td>-</td><td>환불이 확인된 거래 번호·시각</td></tr>
+</table>
+<ul>
+  <li>익명 복구 코드는 계정 대신 곡권과 소장 목록을 찾는 열쇠입니다. 이름·이메일·기기 ID·광고 ID와 연결하지 않습니다. 기기를 바꾸면 복구 코드를 직접 입력해야 하며, 코드를 잃어버리면 복구할 수 없습니다.</li>
+  <li>서버 접속 기록에는 요청 경로·방식·결과·처리 시간만 남깁니다.</li>
+  <li>보관 기간: 다시 받기와 환불 처리를 위해 서비스를 운영하는 동안 보관하고, 서비스를 끝내면 지웁니다.</li>
+  <li>삭제: 아래 문의 메일로 복구 코드를 알려 주시면 그 코드의 곡권·받은 곡 기록을 지웁니다(남은 곡권과 다시 받기도 함께 사라집니다). 같은 영수증으로 곡권이 다시 생기지 않도록 거래 번호·환불 기록은 복구 코드와의 연결을 끊은 채 남깁니다.</li>
+  <li>받은 MP3 파일에는 '개인 감상용, 재배포·상업 이용 금지' 안내가 들어가며, 사용자를 구분하는 정보는 넣지 않습니다.</li>
+</ul>
 
-<h2>5. 결제</h2>
-<p>'광고 없애기'(iPhone·iPad 판)는 Apple App Store 결제로 처리합니다. 결제 정보(카드 등)는 각 스토어가 처리하며 앱과 회사는 받지 않습니다. 구매 여부는 기기에서 스토어를 통해 확인합니다.</p>
+<h2>5. 광고</h2>
+<p><strong>iPhone·iPad 판</strong>은 앱을 열 때 <strong>하루 한 번</strong> Google AdMob 광고를 보여 줍니다(음악 재생 중에는 보여 주지 않습니다). Android 판에는 광고가 없습니다. <strong>비개인화 광고만</strong> 요청하며, 광고 추적 허용(ATT)을 묻지 않고 광고 식별자로 사용자를 추적하지 않습니다. Google은 광고 전달과 부정 클릭 방지를 위해 기기·접속 정보를 처리할 수 있습니다(<a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>). 광고 내용은 전체 이용가(G)로 제한합니다. '광고 없애기'를 구매하거나 AI 음악을 구독하면 광고가 나오지 않습니다.</p>
 
-<h2>6. 알림 · 기기 권한</h2>
+<h2>6. 결제</h2>
+<p>'광고 없애기'(iPhone·iPad 판), AI 음악 구독(월간·연간 자동 갱신), 곡권(1곡·10곡)은 Apple App Store·Google Play 결제로 처리합니다. 결제 정보(카드 등)는 각 스토어가 처리하며 앱과 회사는 받지 않습니다. 구매 여부는 기기에서 스토어를 통해 확인하고, AI 음악 구독·곡권은 스토어가 발급한 거래 증명을 회사 서버로 보내 확인합니다(4항).</p>
+
+<h2>7. 알림 · 기기 권한</h2>
 <p>매일 알림은 사용자가 켤 때만 기기 안에서 예약하며, 서버에서 보내지 않습니다.</p>
 <table>
   <tr><th>권한</th><th>목적</th><th>필수</th></tr>
   <tr><td>위치</td><td>"현재 위치" 날씨 조회</td><td>선택</td></tr>
   <tr><td>알림</td><td>매일 오늘의 노래 알림</td><td>선택</td></tr>
-  <tr><td>인터넷</td><td>날씨·곡 정보·재생·라디오·광고·구매 확인</td><td>필요</td></tr>
+  <tr><td>인터넷</td><td>날씨·곡 정보·재생·라디오·AI 음악·광고·구매 확인</td><td>필요</td></tr>
 </table>
 <p>연락처·카메라·마이크·사진 같은 권한은 요구하지 않습니다.</p>
 
-<h2>7. 제3자 제공 · 아동</h2>
-<p>앱은 개인정보를 받지 않으므로 제3자에게 제공하는 개인정보도 없습니다. 만 14세 미만을 포함한 모든 사용자에게 개인정보를 받지 않으며, 광고는 비개인화·전체 이용가만 요청합니다.</p>
+<h2>8. 제3자 제공 · 아동</h2>
+<p>앱은 이름·연락처 같은 개인정보를 받지 않으며, AI 음악 서버의 구매·다운로드 기록(4항)도 제3자에게 제공하지 않습니다. 만 14세 미만을 포함한 모든 사용자에게 개인정보를 받지 않으며, 광고는 비개인화·전체 이용가만 요청합니다.</p>
 
-<h2>8. 방침 변경 · 문의</h2>
+<h2>9. 방침 변경 · 문의</h2>
 <p>기능이 바뀌면 이 방침을 고치고 최종 수정일을 바꿉니다. 개인정보 관련 문의: <strong>creativelab.choi@gmail.com</strong></p>
 </section>
 
@@ -73,11 +90,11 @@
 
 <section id="en">
 <h1>Todays Song <span class="sub">Privacy Policy</span></h1>
-<p class="sub">Last updated: 2026-12-12</p>
+<p class="sub">Last updated: 2026-12-15</p>
 <p><strong>Todays Song</strong> ("the App") has no sign-up or login and does not ask for personal information such as your name, email or phone number. This policy explains what the App keeps on your device and what it sends out.</p>
 
 <h2>1. Stored only on your device</h2>
-<p>Your preferred styles, selected city, favorites, recommendation and play history, saved radio stations, reminder time and cached album art are stored <strong>only on your device</strong> and never sent out. The <strong>home-screen widget</strong> only shows "today's song" from this on-device data and collects nothing else. Everything is removed when you delete the App.</p>
+<p>Your preferred styles, selected city, favorites, recommendation and play history, saved radio stations, reminder time cached album art, AI tracks saved in the App by subscribers (play in-app only, locked when the subscription ends, deleted only by you) and an <strong>anonymous recovery code</strong> for track downloads (a random value made on the device, see 4) are stored <strong>on your device</strong> and never sent out. The <strong>home-screen widget</strong> only shows "today's song" from this on-device data and collects nothing else. Everything is removed when you delete the App.</p>
 
 <h2>2. Location (optional)</h2>
 <p>Only when you choose <strong>"Current location"</strong> for weather, the App reads your device location (latitude/longitude) and sends it <strong>only to fetch weather</strong> from Open-Meteo (<code>api.open-meteo.com</code>). Location is not stored or linked to your identity. Choosing a city from the list works without location permission.</p>
@@ -92,26 +109,43 @@
 </ul>
 <p>These services may process general connection data such as your IP address under their own policies.</p>
 
-<h2>4. Ads</h2>
-<p>On <strong>iPhone and iPad</strong>, the App shows <strong>one</strong> Google AdMob ad <strong>per day</strong> when it opens (never while music is playing). The Android version has no ads. It requests <strong>non-personalized ads only</strong>, does not ask for tracking permission (ATT) and does not track you with the advertising ID. Google may process device and connection data for ad delivery and fraud prevention (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>). Ad content is limited to rating G. Purchasing "Remove Ads" turns ads off.</p>
+<h2>4. AI music server (operated by us)</h2>
+<p>For AI music playback and track downloads, the App connects to a server we operate (<code>creativelab-executor.tail79d115.ts.net</code>).</p>
+<table>
+  <tr><th>Feature</th><th>The App sends</th><th>The server stores</th></tr>
+  <tr><td>Playback</td><td>Track ID; for subscribers, the store's proof of subscription</td><td>Nothing (the check result is kept in memory for up to 1 hour)</td></tr>
+  <tr><td>Track credit purchase</td><td>Store transaction proof, product ID, anonymous recovery code</td><td>A <strong>hash</strong> of the recovery code (not the code), transaction ID, product, time</td></tr>
+  <tr><td>Download</td><td>Track ID, anonymous recovery code</td><td>Recovery-code hash with downloaded track IDs and times</td></tr>
+  <tr><td>Refund</td><td>-</td><td>Refunded transaction ID and time</td></tr>
+</table>
+<ul>
+  <li>The anonymous recovery code replaces an account for finding your credits and owned tracks. It is not linked to your name, email, device ID or advertising ID. On a new device you enter the code yourself; a lost code cannot be recovered.</li>
+  <li>Request logs contain path, method, result and duration only.</li>
+  <li>Retention: kept while the service operates, for re-downloads and refunds; deleted when the service ends.</li>
+  <li>Deletion: email us your recovery code and we delete that code's credits and download records (remaining credits and re-downloads are lost). Transaction and refund IDs are kept, unlinked from the code, so the same receipt cannot add credits again.</li>
+  <li>Downloaded MP3s carry a "personal listening only, no redistribution or commercial use" notice and no user-identifying data.</li>
+</ul>
 
-<h2>5. Payments</h2>
-<p>"Remove Ads" (iPhone and iPad) is purchased through the Apple App Store. Payment details such as cards are handled by the stores; neither the App nor we receive them. Purchases are confirmed on the device through the store.</p>
+<h2>5. Ads</h2>
+<p>On <strong>iPhone and iPad</strong>, the App shows <strong>one</strong> Google AdMob ad <strong>per day</strong> when it opens (never while music is playing). The Android version has no ads. It requests <strong>non-personalized ads only</strong>, does not ask for tracking permission (ATT) and does not track you with the advertising ID. Google may process device and connection data for ad delivery and fraud prevention (<a href="https://policies.google.com/privacy">Google Privacy Policy</a>). Ad content is limited to rating G. Purchasing "Remove Ads" or subscribing to AI Music turns ads off.</p>
 
-<h2>6. Notifications · Permissions</h2>
+<h2>6. Payments</h2>
+<p>"Remove Ads" (iPhone and iPad), the AI Music subscription (monthly or yearly, auto-renewing) and track credits (1 or 10) are purchased through the Apple App Store or Google Play. Payment details such as cards are handled by the stores; neither the App nor we receive them. Purchases are confirmed on the device through the store; for AI Music and track credits, the store's transaction proof is also sent to our server (see 4).</p>
+
+<h2>7. Notifications · Permissions</h2>
 <p>The daily reminder is scheduled on your device only if you turn it on; it is not sent from a server.</p>
 <table>
   <tr><th>Permission</th><th>Purpose</th><th>Required</th></tr>
   <tr><td>Location</td><td>Weather for "Current location"</td><td>Optional</td></tr>
   <tr><td>Notifications</td><td>Daily song reminder</td><td>Optional</td></tr>
-  <tr><td>Internet</td><td>Weather · song info · playback · radio · ads · purchase check</td><td>Required</td></tr>
+  <tr><td>Internet</td><td>Weather · song info · playback · radio · AI music · ads · purchase check</td><td>Required</td></tr>
 </table>
 <p>The App does not ask for contacts, camera, microphone or photos.</p>
 
-<h2>7. Third parties · Children</h2>
-<p>The App receives no personal information, so none is shared. It collects no personal information from any user, including children under 14, and requests only non-personalized ads rated G.</p>
+<h2>8. Third parties · Children</h2>
+<p>The App receives no personal information such as names or contacts, and AI music server records (see 4) are not shared with third parties. It collects no personal information from any user, including children under 14, and requests only non-personalized ads rated G.</p>
 
-<h2>8. Changes · Contact</h2>
+<h2>9. Changes · Contact</h2>
 <p>When features change, we update this policy and its date. Privacy inquiries: <strong>creativelab.choi@gmail.com</strong></p>
 </section>
 
